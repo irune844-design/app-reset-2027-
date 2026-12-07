@@ -143,7 +143,7 @@ return head(...D.studio.slice(0,2),'studio')+`<div class="grid"><div class="card
 <div class="card"><h3>Renovation timeline</h3>${tl.map(t=>`<div class="tl"><b>${t[0]}</b><p class="note" style="margin:2px 0 0">${t[1]}</p></div>`).join('')}</div>
 ${D.studio[2].map((c,i)=>card('studio',i,c)).join('')}<div class="card"><h3>Inspiration board</h3><textarea data-n="sinsp" placeholder="Paste links, colours, shelving ideas">${E(m.sinsp||'')}</textarea></div></div>`}};
 ['reset','dance','life'].forEach(v=>V[v]=()=>head(D[v][0],D[v][1],v)+`<div class="grid">${D[v][2].map((c,i)=>card(v,i,c)).join('')}</div>`);
-function go(){const h=(location.hash||'#home').slice(1),k=V[h]?h:'home';$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==k?'on':''}">${n[1]}</a>`).join('');$('#v').innerHTML=V[k]();scrollTo(0,0)}
+function go(){const h=(location.hash||'#home').slice(1),k=V[h]?h:'home';$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==k?'on':''}">${n[1]}</a>`).join('');$('#v').innerHTML=V[k]()+BK;scrollTo(0,0)}
 addEventListener('hashchange',go);
 const ref=()=>{const h=(location.hash||'#home').slice(1);if(D[h]){const p=pct(h);$('#pg').style.width=p+'%';$('#pgt').textContent=p+'% complete'}};
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
@@ -168,6 +168,11 @@ else if(d.addg!==undefined){const n=$('#gt').value.trim();if(n){S.g.push({t:n,c:
 else if(d.rg){S.g.splice(+d.rg,1);go()}
 else if(d.addbud!==undefined){S.bud.push({n:'New item',c:0});go()}
 sv()});
+const BK=`<div class="card" style="margin-top:40px"><h3>Backup</h3><p class="note" style="margin:0 0 10px">Copy your data and keep it somewhere safe, such as Notes. Paste it back here to restore it.</p><div class="row"><button data-bk="copy">Copy backup</button><button class="ghost" data-bk="dl">Download backup</button></div><textarea id="bkt" placeholder="Paste a backup here to restore it" style="margin-top:10px"></textarea><div class="row"><button class="ghost" data-bk="rs">Restore from backup</button></div><p class="note" id="bkm"></p></div>`;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bk]');if(!t)return;const m=$('#bkm'),j=JSON.stringify(S),a=t.dataset.bk;
+if(a=='copy'){(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>m.textContent='Backup copied. Paste it into Notes.').catch(()=>{const x=$('#bkt');x.value=j;x.select();m.textContent='Select all and copy the text above.'})}
+else if(a=='dl'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));l.download='2027-reset-backup.json';l.click()}
+else{try{const o=JSON.parse($('#bkt').value);if(!o||typeof o!='object'||!o.c)throw 0;S=o;sv();go();$('#bkm').textContent='Restored.'}catch(x){m.textContent='That text is not a valid backup.'}}});
 go();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
