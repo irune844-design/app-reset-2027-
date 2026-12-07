@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The 2027 Reset</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#f4efe6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="2027 Reset">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--card:#fbf8f2;--ink:#1a1917;--mut:#7b756c;--line:#ddd5c6;--blue:#3b52c4;--sage:#9fb39a;--rose:#e2b4bd;--sun:#e8c15a;--grey:#d9d5cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151412;--card:#1f1d1a;--ink:#f1ece2;--mut:#a29b8f;--line:#38342e;--grey:#3a3732}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:6px 13px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 80px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(46px,10vw,104px);line-height:.92;letter-spacing:-.02em}
+.hero h1 i{color:var(--blue)}
+.tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px;color:var(--mut);margin:14px 0 0}
+.collage{position:relative;height:250px}
+.collage div{position:absolute;border-radius:2px}
+.collage .a{inset:0 28% 22% 0;background:linear-gradient(160deg,var(--grey),#bfb6a5)}
+.collage .b{inset:30% 0 0 36%;background:var(--ink);display:grid;place-items:center;color:var(--bg);font:italic 26px 'Bodoni Moda',serif;text-align:center;padding:10px}
+.collage .c{width:84px;height:84px;border-radius:50%;background:var(--rose);left:6%;bottom:2%}
+.collage .d{width:60px;height:60px;background:var(--sun);right:8%;top:2%;transform:rotate(12deg)}
+.collage .e{width:46px;height:120px;background:var(--sage);left:46%;top:0}
+h2{font-size:clamp(34px,6vw,56px);letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--mut);max-width:560px;margin:0 0 22px}
+.bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:3px}
+.card h3{font-size:22px;margin-bottom:10px}
+.card:nth-child(4n+2){border-top:4px solid var(--sage)}.card:nth-child(4n+3){border-top:4px solid var(--rose)}.card:nth-child(4n+4){border-top:4px solid var(--sun)}.card:nth-child(4n+1){border-top:4px solid var(--blue)}
+.ck{display:flex;gap:10px;padding:5px 0;cursor:pointer;align-items:flex-start}
+.ck input{accent-color:var(--ink);margin-top:5px;width:16px;height:16px;flex:none}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+input[type=text],input[type=number],textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:6px 2px;border-radius:0}
+textarea{resize:vertical;min-height:90px;border:1px solid var(--line);padding:8px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button{font:inherit;background:var(--ink);color:var(--bg);border:0;padding:8px 16px;border-radius:99px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{color:var(--mut);font-size:13px;margin:8px 0 0}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.big{font:400 44px/1 'Bodoni Moda',serif}
+.hab{width:100%;border-collapse:collapse}.hab td,.hab th{padding:7px 3px;text-align:center;font-weight:400;border-bottom:1px solid var(--line)}
+.hab td:first-child,.hab th:first-child{text-align:left}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--mut);background:transparent;padding:0}
+.dot.on{background:var(--blue);border-color:var(--blue)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.week h3{font-size:18px;margin-bottom:4px}.week textarea{min-height:170px;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal b{font-weight:400;color:var(--mut);font-size:12px;text-align:center}
+.cal button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:3px;min-height:58px;padding:5px;text-align:left;font-size:12px;overflow:hidden}
+.cal button.dance{background:var(--rose)}.cal button.studio{background:var(--sage)}.cal button.hist{background:var(--sun)}.cal button.sel{outline:2px solid var(--blue)}.cal button.has::after{content:"•";color:var(--blue)}
+.cal button.dance,.cal button.studio,.cal button.hist{color:#1a1917}
+.vis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background-size:cover;background-position:center;color:#1a1917;overflow:hidden}
+.tile:nth-child(2),.tile:nth-child(5){aspect-ratio:3/3.6;margin-top:24px}
+.tile h3{font-size:30px;font-style:italic}.tile input{border-bottom-color:rgba(0,0,0,.35);color:#1a1917;font-size:13px}
+.tile label{position:absolute;top:8px;right:8px;font-size:11px;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:9px;cursor:pointer;color:#1a1917}
+.row{display:flex;gap:10px;align-items:center;margin:6px 0}.row input[type=text]{flex:1}.row input[type=number]{width:90px}
+.tl{border-left:2px solid var(--ink);padding-left:16px;margin:0 0 18px 4px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.week{grid-template-columns:1fr 1fr}.vis{grid-template-columns:1fr 1fr}.collage{height:190px}}
+</style></head><body><nav id="nav"></nav><main id="v"></main>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('r27'))||{}}catch(x){}
+for(const k of['c','h','p','m','v','ev'])S[k]=S[k]||{};
+for(const k of['b','bud','g'])S[k]=S[k]||[];
+S.g.length||(S.g=[['Audition-ready solo','Dance',0],['Entrance exam ready','Academic',0],['Studio finished in Portugal','Studio',0],['Miniature house restored','Creative',0],['Read 12 books','Reading',0]].map(a=>({t:a[0],c:a[1],p:a[2]})));
+S.bud.length||(S.bud=['Worktable','Shelving and storage','Lighting','Paint and restoration supplies','Chair','Tools and cutting mat'].map(n=>({n,c:0})));
+const sv=()=>{try{localStorage.setItem('r27',JSON.stringify(S))}catch(x){}};
+const D={
+reset:['Personal Reset','A calm, repeatable day to build everything else on.',[
+['Morning routine',['Wake up, water, open the window','Ten minutes of mobility','Make the bed, tidy the surface','Review the day’s three priorities']],
+['Daily makeup',['Prep skin and SPF','Base, concealer, brows','Signature touch for the day','Clean brushes weekly']],
+['Skincare and self-care',['Morning cleanse and SPF','Evening cleanse and treatment','Weekly mask or hair treatment','Nails and hands','Early night']],
+['Digital organization',['Clear inbox to zero','Back up photos and files','Update the calendar','Unfollow what drains you','Screens off before bed']],
+['Weekly planning',['Sunday review of the last week','Place dance sessions first','Fit in history and exam work','Book gym and rest days']],
+['Creative time',['Two creative hours a week, protected','Sketch or collect inspiration','Finish one small thing']]]],
+dance:['Dance and Career','Dance comes first. Everything else is scheduled around it.',[
+['Dance training',['Class attendance this week','Warm-up before every session','Record one class combination','Notes on corrections received']],
+['Solo development',['Choose music and concept','Map the structure and dynamics','Weekly rehearsal block','Film and review a run-through','Get outside feedback']],
+['Technique and rehearsals',['Daily technique focus','Turns, balance, extensions','Floor work and transitions','Rehearsal schedule confirmed']],
+['Strength and conditioning',['Core and glutes','Single-leg stability','Upper body and posture','Mobility and flexibility','Foot and ankle care']],
+['Audition preparation',['List target auditions and dates','Photos and dance reel','Dance résumé updated','Audition outfit and bag ready','Mock audition with a teacher']],
+['University and professional goals',['Shortlist dance programs','Prepare audition pieces','Request teacher references','Research companies and summer intensives']]]],
+acad:['Academic Life','History stays secondary, steady and light, until the March and April push.',[
+['English entrance exam',['Choose the exam and book a date','Take a diagnostic test','Weekly reading practice','Writing practice and feedback','Vocabulary list','Timed mock exam']],
+['University applications',['Shortlist universities','Check requirements and deadlines','Draft the personal statement','Gather transcripts','Recommendation letters','Submit and confirm receipt']],
+['Academic deadlines',['Exam registration deadline','Application deadlines','Audition deadlines','Scholarship and aid forms']]]],
+life:['Lifestyle','A week that holds together: training, rest and room to breathe.',[
+['Gym schedule',['Monday: lower body','Wednesday: upper body and core','Friday: full body and mobility','Adjust around rehearsals']],
+['Weekly routines',['Sunday reset and planning','Midweek check-in','Laundry and meal prep','Call family and friends']],
+['Personal organization',['Wardrobe edit','Desk and bag order','Monthly budget check','Documents in one folder']],
+['Rest and recovery',['One full rest day','Eight hours of sleep','Stretching or foam rolling','Walk outside','Phone-free hour']],
+['Daily and weekly goals',['Today: three priorities','This week: one dance, one academic, one creative win']]]],
+craft:['Creative Life','Making things by hand, slowly, for no reason other than joy.',[
+['DIY projects',['Pick this month’s project','Gather materials','Photograph progress','Finish and share']],
+['Miniature houses',['Collect scale references','Draft a floor plan','Furnish one room at a time','Wallpaper and flooring tests']],
+['Crafts and hobbies',['Paper and collage','Painting and finishing','Sewing and small textiles','Try one new technique a month']]]],
+studio:['Portugal Craft Room','The old bedroom becomes a studio for the holidays.',[
+['Layout planning',['Draw the room to scale','Mark windows, doors and sockets','Zone: cutting, painting, display','Keep a clear floor path']],
+['Furniture and storage',['Large worktable','Shelving along one wall','Drawers for small parts','Pegboard for tools','Display shelf for miniatures']],
+['Craft materials',['Paints and brushes','Glue, tape and cutting tools','Wood, card and foam board','Wallpaper and fabric scraps','Labelled storage boxes']],
+['Miniature house restoration',['Photograph and assess damage','Clean and repair the structure','Prime and paint the exterior','Rebuild interiors room by room','Final styling and display']]]]
+};
+const NAV=[['home','Home'],['reset','Reset'],['dance','Dance'],['acad','Academic'],['life','Lifestyle'],['craft','Creative'],['studio','Portugal Studio'],['plan','Planner'],['habits','Habits'],['vision','Vision'],['books','Reading'],['goals','Goals']];
+const pct=v=>{let t=0,d=0;D[v][2].forEach((c,i)=>c[1].forEach((x,j)=>{t++;S.c[v+i+'_'+j]&&d++}));return t?Math.round(d/t*100):0};
+const card=(v,i,c)=>`<div class="card"><h3>${c[0]}</h3>${c[1].map((x,j)=>{const k=v+i+'_'+j;return`<label class="ck"><input type="checkbox" data-c="${k}" ${S.c[k]?'checked':''}><span>${x}</span></label>`}).join('')}</div>`;
+const head=(t,s,v)=>`<h2>${t}</h2><p class="sub">${s}</p>${v?`<div class="bar" style="max-width:360px"><i id="pg" style="width:${pct(v)}%"></i></div><p class="note" id="pgt">${pct(v)}% complete</p><br>`:''}`;
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const habits=['Morning mobility','Skincare morning and night','Water, 2 litres','Read 20 minutes','Dance practice','Creative hour','History, 45 minutes','Screens off by 10pm'];
+const hgrid=(l,p)=>`<table class="hab"><tr><th></th>${days.map(d=>`<th>${d}</th>`).join('')}</tr>${l.map((h,i)=>`<tr><td>${h}</td>${days.map((d,j)=>`<td><button class="dot ${S.h[p+i+j]?'on':''}" data-h="${p+i+j}" aria-label="${h} ${d}"></button></td>`).join('')}</tr>`).join('')}</table>`;
+let cm=new Date(2026,11,1),sel=null;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const base={};(function(){const r=(a,b,t,c)=>{for(let d=new Date(a);d<=new Date(b);d.setDate(d.getDate()+1))base[iso(d)]=[t,c]};r('2026-12-20','2026-12-22','Room inspection, photos, measurements','dance studio'.slice(6));r('2027-01-07','2027-01-19','Studio transformation','studio');r('2027-03-01','2027-04-30','History intensive','hist');base['2026-12-20'][1]='studio';})();
+function cal(){const y=cm.getFullYear(),m=cm.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h=`<div class="row"><button class="ghost" data-m="-1">Previous</button><h3 style="flex:1;text-align:center">${cm.toLocaleString('en',{month:'long',year:'numeric'})}</h3><button class="ghost" data-m="1">Next</button></div><div class="cal">${days.map(d=>`<b>${d}</b>`).join('')}`;
+for(let i=0;i<f;i++)h+='<span></span>';for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),b=base[k];h+=`<button data-d="${k}" class="${b?b[1]:''} ${S.ev[k]?'has':''} ${sel==k?'sel':''}" title="${b?b[0]:''}">${d}</button>`}
+h+='</div>';const k=sel;if(k)h+=`<p class="note"><b>${k}</b> ${base[k]?'· '+base[k][0]:''}</p><textarea data-ev="${k}" placeholder="Notes for this day">${E(S.ev[k]||'')}</textarea>`;else h+='<p class="note">Rose and green mark the Portugal project, yellow the history intensive. Tap a day to add a note.</p>';return h}
+const V={
+home(){const rows=['reset','dance','acad','life','craft','studio'].map(v=>`<div><div class="stat"><span>${D[v][0]}</span><span>${pct(v)}%</span></div><div class="bar"><i style="width:${pct(v)}%"></i></div></div>`).join('');
+const dd=t=>Math.max(0,Math.ceil((new Date(t)-new Date(iso(new Date())))/864e5));const g=S.g.length?Math.round(S.g.reduce((a,x)=>a+x.p,0)/S.g.length):0;
+return`<section class="hero"><div><h1>The <i>2027</i> Reset</h1><p class="tag">Becoming the person I want to be.</p></div><div class="collage"><div class="a"></div><div class="e"></div><div class="d"></div><div class="c"></div><div class="b">dance first, then everything else</div></div></section>
+<div class="grid"><div class="card"><h3>Today’s focus</h3>${[0,1,2].map(i=>`<div class="row"><input type="text" data-f="${i}" value="${E(S.m['f'+i]||'')}" placeholder="Priority ${i+1}"></div>`).join('')}</div>
+<div class="card"><h3>Countdown</h3><div class="stat"><span>Room inspection</span><span class="big">${dd('2026-12-20')}</span></div><p class="note">days until December 20</p><div class="stat"><span>Studio setup</span><span class="big">${dd('2027-01-07')}</span></div><p class="note">days until January 7</p></div>
+<div class="card"><h3>Goals overall</h3><div class="big">${g}%</div><div class="bar"><i style="width:${g}%"></i></div><p class="note">Average across your goals</p></div>
+<div class="card" style="grid-column:1/-1"><h3>Progress overview</h3><div class="grid">${rows}</div></div></div>`},
+plan(){return head('Planner','Place dance first, then fit in the rest.')+`<h3>This week</h3><br><div class="week">${days.map(d=>`<div><h3>${d}</h3><textarea data-p="${d}" placeholder="Dance, gym, history, creative">${E(S.p[d]||'')}</textarea></div>`).join('')}</div><br><br><h3>Calendar</h3><br><div id="cal">${cal()}</div>`},
+habits(){return head('Habits','Tap a circle to mark the day. Clear them each Sunday.')+`<div class="card">${hgrid(habits,'h')}<br><button class="ghost" data-clear="h">Clear the week</button></div>`},
+vision(){const T=[['Dancer','#d9d5cd,#b9b0a0'],['Studio','#9fb39a,#e9e2d2'],['Scholar','#e8c15a,#f1ead8'],['Strong','#e2b4bd,#f4efe6'],['Maker','#3b52c4,#aab4e6'],['Calm','#f1ead8,#d6ccb8']];
+return head('Vision Board','Words, colour and photographs for the year ahead. Add your own images to each tile.')+`<div class="vis">${T.map((t,i)=>`<div class="tile" style="background-image:${S.v['i'+i]?`url(${S.v['i'+i]})`:`linear-gradient(155deg,${t[1]})`}"><label>Add photo<input type="file" accept="image/*" data-img="${i}" hidden></label><h3>${t[0]}</h3><input type="text" data-v="${i}" value="${E(S.v[i]||'')}" placeholder="Caption"></div>`).join('')}</div>`},
+books(){const d=S.b.filter(b=>b.r>=b.t&&b.t).length;return head('Reading','Pages, not pressure.')+`<div class="grid"><div class="card"><h3>Add a book</h3><div class="row"><input type="text" id="bt" placeholder="Title"></div><div class="row"><input type="number" id="bp" placeholder="Pages"><button data-addb>Add</button></div><p class="note">${d} finished of ${S.b.length} on the list</p></div>${S.b.map((b,i)=>`<div class="card"><h3>${E(b.n)}</h3><div class="row"><input type="number" data-br="${i}" value="${b.r}"><span class="note">of ${b.t} pages</span></div><div class="bar"><i style="width:${b.t?Math.min(100,b.r/b.t*100):0}%"></i></div><button class="ghost" data-rb="${i}">Remove</button></div>`).join('')}</div>`},
+goals(){return head('Goals','Slide each goal as it moves forward.')+`<div class="grid"><div class="card"><h3>New goal</h3><div class="row"><input type="text" id="gt" placeholder="What is it?"></div><div class="row"><input type="text" id="gc" placeholder="Area, such as Dance"><button data-addg>Add</button></div></div>${S.g.map((g,i)=>`<div class="card"><h3>${E(g.t)}</h3><p class="note">${E(g.c)} · <span id="gp${i}">${g.p}</span>%</p><input type="range" min="0" max="100" value="${g.p}" data-g="${i}"><button class="ghost" data-rg="${i}">Remove</button></div>`).join('')}</div>`},
+acad(){const sub=`<div class="card" style="margin-bottom:16px"><h3>History study</h3><p class="note" style="margin:0 0 10px">About 45 minutes when possible, on alternating days around dance. Intensive blocks in March and April.</p>${hgrid(['45-minute session'],'s')}<br><textarea data-n="hist" placeholder="Topics and sources to cover">${E(S.m.hist||'')}</textarea></div>`;return head(...D.acad.slice(0,2),'acad')+sub+`<div class="grid">${D.acad[2].map((c,i)=>card('acad',i,c)).join('')}</div>`},
+craft(){return head(...D.craft.slice(0,2),'craft')+`<div class="grid">${D.craft[2].map((c,i)=>card('craft',i,c)).join('')}</div><br><div class="card"><h3>Project inspiration</h3><textarea data-n="insp" placeholder="Links, ideas, colours, scale references">${E(S.m.insp||'')}</textarea></div>`},
+studio(){const m=S.m,a=(m.len||0)*(m.wid||0),tot=S.bud.reduce((s,x)=>s+(+x.c||0),0),tg=+m.tg||0;
+const tl=[['December 20 to 22','Inspect the room, take photographs, measure everything, plan the layout.'],['Before January 7','Order furniture and storage, buy materials, clear the room.'],['January 7 to 19','Paint, build, install storage, restore the miniature house, set up the studio.']];
+return head(...D.studio.slice(0,2),'studio')+`<div class="grid"><div class="card"><h3>Room measurements</h3>${[['len','Length (m)'],['wid','Width (m)'],['hei','Height (m)'],['win','Window width (m)'],['door','Door width (m)']].map(f=>`<div class="row"><span style="width:130px">${f[1]}</span><input type="number" step="0.01" data-m="${f[0]}" value="${m[f[0]]||''}"></div>`).join('')}<p class="note" id="area">Floor area: ${a.toFixed(2)} m²</p></div>
+<div class="card"><h3>Budget</h3><div class="row"><span>Target (€)</span><input type="number" data-m="tg" value="${m.tg||''}"></div>${S.bud.map((x,i)=>`<div class="row"><input type="text" data-bn="${i}" value="${E(x.n)}"><input type="number" data-bc="${i}" value="${x.c||''}"></div>`).join('')}<button class="ghost" data-addbud>Add item</button><p class="note" id="bt2">Total €${tot.toFixed(0)}${tg?` · ${tg-tot>=0?'€'+(tg-tot).toFixed(0)+' left':'€'+(tot-tg).toFixed(0)+' over'}`:''}</p></div>
+<div class="card"><h3>Renovation timeline</h3>${tl.map(t=>`<div class="tl"><b>${t[0]}</b><p class="note" style="margin:2px 0 0">${t[1]}</p></div>`).join('')}</div>
+${D.studio[2].map((c,i)=>card('studio',i,c)).join('')}<div class="card"><h3>Inspiration board</h3><textarea data-n="sinsp" placeholder="Paste links, colours, shelving ideas">${E(m.sinsp||'')}</textarea></div></div>`}};
+['reset','dance','life'].forEach(v=>V[v]=()=>head(D[v][0],D[v][1],v)+`<div class="grid">${D[v][2].map((c,i)=>card(v,i,c)).join('')}</div>`);
+function go(){const h=(location.hash||'#home').slice(1),k=V[h]?h:'home';$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==k?'on':''}">${n[1]}</a>`).join('');$('#v').innerHTML=V[k]();scrollTo(0,0)}
+addEventListener('hashchange',go);
+const ref=()=>{const h=(location.hash||'#home').slice(1);if(D[h]){const p=pct(h);$('#pg').style.width=p+'%';$('#pgt').textContent=p+'% complete'}};
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(d.c){S.c[d.c]=t.checked;sv();ref()}
+else if(d.img!==undefined){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.v['i'+d.img]=r.result;sv();go()};r.readAsDataURL(f)}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+if(d.p)S.p[d.p]=t.value;else if(d.ev!==undefined){S.ev[d.ev]=t.value}else if(d.f!==undefined)S.m['f'+d.f]=t.value;else if(d.v!==undefined)S.v[d.v]=t.value;else if(d.n)S.m[d.n]=t.value;
+else if(d.m&&t.type=='number'){S.m[d.m]=t.value===''?'':+t.value;const a=(S.m.len||0)*(S.m.wid||0);$('#area')&&($('#area').textContent='Floor area: '+a.toFixed(2)+' m²');bud()}
+else if(d.bn!==undefined)S.bud[d.bn].n=t.value;else if(d.bc!==undefined){S.bud[d.bc].c=+t.value;bud()}
+else if(d.br!==undefined){S.b[d.br].r=+t.value}
+else if(d.g!==undefined){S.g[d.g].p=+t.value;$('#gp'+d.g).textContent=t.value}
+sv()});
+function bud(){const el=$('#bt2');if(!el)return;const tot=S.bud.reduce((s,x)=>s+(+x.c||0),0),tg=+S.m.tg||0;el.textContent='Total €'+tot.toFixed(0)+(tg?(tg-tot>=0?' · €'+(tg-tot).toFixed(0)+' left':' · €'+(tot-tg).toFixed(0)+' over'):'')}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.h){S.h[d.h]=!S.h[d.h];t.classList.toggle('on')}
+else if(d.clear){for(const k in S.h)delete S.h[k];go()}
+else if(d.m&&t.closest('.cal,.row')&&$('#cal')){cm=new Date(cm.getFullYear(),cm.getMonth()+ +d.m,1);$('#cal').innerHTML=cal()}
+else if(d.d){sel=d.d;$('#cal').innerHTML=cal()}
+else if(d.addb!==undefined){const n=$('#bt').value.trim();if(n){S.b.push({n,t:+$('#bp').value||0,r:0});go()}}
+else if(d.rb){S.b.splice(+d.rb,1);go()}
+else if(d.addg!==undefined){const n=$('#gt').value.trim();if(n){S.g.push({t:n,c:$('#gc').value.trim()||'General',p:0});go()}}
+else if(d.rg){S.g.splice(+d.rg,1);go()}
+else if(d.addbud!==undefined){S.bud.push({n:'New item',c:0});go()}
+sv()});
+go();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
